@@ -1,0 +1,993 @@
+:root {
+    --bg: #000000;
+    --bg-elevated: #14141a;
+    --text: #e8e8ec;
+    --text-muted: #9a9aa8;
+    --border: #2a2a32;
+    --accent: #ff0000;
+    --max-width: 1100px;
+ 
+}
+
+
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    background: var(--bg);
+    font-family: "Exo 2", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.6;
+}
+
+/* Formula page: dark theme */
+.page--formula {
+    background: var(--bg);
+    color: var(--text);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #FF0000;
+}
+
+/* Active nav link per page */
+.page--formula .navigation__list a[href="Formula.html"] {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.page--nascar .navigation__list a[href="nascar.html"] {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.page--rally {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.page--rally .navigation__list a[href="rally.html"] {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.page--sports {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.page--sports .navigation__list a[href="sports.html"] {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.page--aboutme {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.page--aboutme .navigation__list a[href="aboutme.html"] {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.page--sports .page-hero__title {
+    color: #fc510b;
+}
+
+.page--sports .content-card__body {
+    background: #6ac5f4;
+    border-color: rgba(0, 0, 0, 0.12);
+    color: #0b0b0d;
+}
+
+.page--sports .content-card__title {
+    color: #0b0b0d;
+}
+
+.page--sports .content-card__text {
+    color: rgba(0, 0, 0, 0.78);
+}
+
+.page--rally .page-hero__title {
+    color: #0736F8;
+}
+
+.page--rally .content-card__body {
+    background: #F7C841;
+    border-color: rgba(0, 0, 0, 0.14);
+    color: #0b0b0d;
+}
+
+.page--rally .content-card__title {
+    color: #0b0b0d;
+}
+
+.page--rally .content-card__text {
+    color: rgba(0, 0, 0, 0.78);
+}
+
+/* NASCAR accent colors */
+.page--nascar .page-hero__title {
+    color: #FFD659;
+}
+
+.page--nascar .content-card__body {
+    background: #007AC2;
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+.page--nascar .content-card__text {
+    color: rgba(255, 255, 255, 0.92);
+}
+
+
+.introheader {
+    padding: 0;
+    background: #000;
+}
+
+.header__inner {
+    width: 100%;
+    margin: 0;
+    text-align: left;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    display: grid;
+    place-content: start;
+    justify-items: start;
+    padding: clamp(2rem, 6vw, 3.75rem) clamp(1.25rem, 5vw, 3rem);
+    padding-top: 3.25rem;
+    padding-bottom: 2.75rem;
+}
+
+.header__inner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.6) 0%,
+            rgba(0, 0, 0, 0.3) 45%,
+            rgba(0, 0, 0, 0.65) 100%
+        );
+}
+
+.header__title {
+    margin: 0 0 0.75rem;
+    font-family: "Racing Sans One", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: clamp(3rem, 12vw, 5.5rem);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    color: var(--text);
+    position: relative;
+    z-index: 2;
+    display: inline-block;
+    padding: 0.35rem 0.85rem 0.4rem;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+.header__text {
+    margin: 0 0 2rem;
+    max-width: 38rem;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-family: "Exo 2", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    position: relative;
+    z-index: 2;
+    display: inline-block;
+    padding: 0.65rem 0.85rem;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.header__figure {
+    margin: 0;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.header__figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Navigation */
+.navigation {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    margin-top: 0;
+    padding: 0.875rem 1.25rem;
+    background: rgba(12, 12, 15, 0.92);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+
+
+.page-hero {
+    background: var(--bg);
+    color: var(--text);
+    padding: 1.25rem 1.25rem 0.75rem;
+}
+
+/* Formula page backgrounds */
+.page-hero--formula {
+    background-image:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.45) 55%, rgba(0, 0, 0, 0.78) 100%),
+        url("../images/f1road.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding-top: 3.25rem;
+    padding-bottom: 2.75rem;
+}
+
+.page-main--formula {
+    position: relative;
+    z-index: 0;
+}
+
+.page-main--formula::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0.82) 100%),
+        url("../images/angelo.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 8px;
+}
+
+.page-main--formula {
+    border-radius: 8px;
+    padding-top: 2.5rem;
+    padding-bottom: 4.25rem;
+}
+
+/* NASCAR page backgrounds */
+.page-hero--nascar {
+    background-image:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 0.78) 100%),
+        url("../images/road1.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding-top: 3.25rem;
+    padding-bottom: 2.75rem;
+}
+
+.page-main--nascar {
+    position: relative;
+    z-index: 0;
+}
+
+.page-main--nascar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.78) 100%),
+        url("../images/road2.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 8px;
+}
+
+.page-main--nascar {
+    border-radius: 8px;
+    padding-top: 2.5rem;
+    padding-bottom: 4.25rem;
+}
+
+/* Rally page backgrounds */
+.page-hero--rally {
+    background-image:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 0.78) 100%),
+        url("../images/subaru.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding-top: 3.25rem;
+    padding-bottom: 2.75rem;
+}
+
+.page-main--rally {
+    position: relative;
+    z-index: 0;
+}
+
+.page-main--rally::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0.82) 100%),
+        url("../images/rallyhype.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 8px;
+}
+
+.page-main--rally {
+    border-radius: 8px;
+    padding-top: 2.5rem;
+    padding-bottom: 4.25rem;
+}
+
+/* Sports Cars page backgrounds */
+.page-hero--sports {
+    background-image:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 0.78) 100%),
+        url("../images/sportracing.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding-top: 3.25rem;
+    padding-bottom: 2.75rem;
+}
+
+.page-main--sports {
+    position: relative;
+    z-index: 0;
+}
+
+.page-main--sports::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0.82) 100%),
+        url("../images/sportback.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 8px;
+}
+
+.page-main--sports {
+    border-radius: 8px;
+    padding-top: 2.5rem;
+    padding-bottom: 4.25rem;
+}
+
+/* About Me page */
+.page-hero--aboutme {
+    background-image:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 0.78) 100%),
+        url("../images/f1road.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding-top: 3.25rem;
+    padding-bottom: 2.75rem;
+}
+
+.page-hero__inner--about {
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+    .page-hero__inner--about {
+        grid-template-columns: 1fr min(22rem, 42%);
+        justify-items: start;
+    }
+
+    .page-hero__inner--about .page-hero__media {
+        justify-self: end;
+        width: 100%;
+    }
+}
+
+.page-main--aboutme {
+    position: relative;
+    z-index: 0;
+}
+
+.page-main--aboutme::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.84) 100%),
+        url("../images/angelo.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 8px;
+}
+
+.page-main--aboutme {
+    border-radius: 8px;
+    padding-top: 2.5rem;
+    padding-bottom: 4.25rem;
+}
+
+.about-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    align-items: start;
+}
+
+@media (min-width: 900px) {
+    .about-layout {
+        grid-template-columns: minmax(12rem, 16rem) 1fr;
+        grid-template-rows: auto auto auto;
+        column-gap: 2.5rem;
+        row-gap: 1.25rem;
+    }
+
+    .about-profile {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .about-info--contact {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .about-info--details {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    .about-panel--about {
+        grid-column: 2;
+        grid-row: 2;
+        align-self: start;
+    }
+
+    .about-panel--experience {
+        grid-column: 2;
+        grid-row: 3;
+        align-self: start;
+    }
+}
+
+.about-profile {
+    margin: 0;
+    width: min(12rem, 70vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--accent);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+}
+
+.about-profile__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.about-info,
+.about-panel {
+    background: var(--accent);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 4px;
+    padding: 1rem 1.1rem;
+    color: #ffffff;
+}
+
+.about-info--contact,
+.about-info--details {
+    min-height: 0;
+}
+
+.about-info__title,
+.about-panel__title {
+    margin: 0 0 0.75rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: none;
+}
+
+.about-info__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.about-info__list li {
+    font-size: 0.95rem;
+    line-height: 1.45;
+}
+
+.about-info__label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 0.15rem;
+}
+
+.about-info__section + .about-info__section {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.about-info__section .about-info__title {
+    margin-bottom: 0.5rem;
+}
+
+.about-info__text {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.about-info__list--bullets {
+    list-style: disc;
+    padding-left: 1.15rem;
+}
+
+.about-info a {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.about-info a:hover {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.about-panel__list {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.55;
+    font-size: 0.98rem;
+}
+
+.about-panel__list strong {
+    font-weight: 700;
+}
+
+.about-panel__text {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.6;
+    font-size: 0.98rem;
+}
+
+.page-hero__inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    align-items: center;
+}
+
+.page-hero__media {
+    margin: 0;
+    width: min(26rem, 100%);
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.page-hero__media img {
+    width: 100%;
+    height: 100%;
+    max-height: 12rem;
+    object-fit: cover;
+    display: block;
+}
+
+.page-hero__title {
+    margin: 0;
+    font-size: clamp(2.2rem, 6vw, 3.1rem);
+    line-height: 1;
+    font-family: "Racing Sans One", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--accent);
+}
+
+.page-hero__content {
+    width: 100%;
+    max-width: 52rem;
+    min-height: 3.1rem;
+}
+
+.page-hero__subtitle {
+    margin: 0;
+    max-width: 52rem;
+    font-size: 1rem;
+    line-height: 1.35;
+    color: var(--text-muted);
+}
+
+.page-main {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 2.25rem 1.25rem 4rem;
+}
+
+.f1-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+}
+
+.content-card {
+    max-width: 36rem;
+}
+
+.content-card--left {
+    justify-self: start;
+}
+
+.content-card--right {
+    justify-self: end;
+    margin-top: clamp(0rem, 6vw, 4rem);
+}
+
+.content-card__media {
+    margin: 0;
+    background: #e5e5e5;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.content-card__media img {
+    width: 100%;
+    height: 100%;
+    max-height: 14rem;
+    object-fit: cover;
+    display: block;
+}
+
+.content-card__media--combined {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+}
+
+.content-card__media--combined img {
+    width: 100%;
+    height: 14rem;
+}
+
+.content-card__media--combined img {
+    max-height: 14rem;
+    object-fit: contain;
+    background: var(--bg);
+}
+
+.content-card__body {
+    background: var(--accent);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    padding: 0.9rem 1rem;
+    color: #ffffff;
+}
+
+.content-card__title {
+    margin: 0 0 0.35rem;
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: none;
+}
+
+.content-card__text {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.88);
+    line-height: 1.55;
+}
+
+@media (min-width: 900px) {
+    .page-hero__inner {
+        grid-template-columns: auto 1fr;
+        gap: 1.25rem;
+    }
+
+    .page-hero__media img {
+        max-height: 10.5rem;
+    }
+
+    .f1-layout {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+}
+
+.menu-toggle {
+    appearance: none;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 0.45rem 0.7rem;
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.menu-toggle:hover {
+    border-color: rgba(255, 0, 0, 0.6);
+    color: var(--accent);
+}
+
+.navigation__list {
+    display: none;
+    flex-direction: column;
+    list-style: none;
+    background: rgba(18, 18, 26, 0.98);
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: min(22rem, 92vw);
+    padding: 1rem 1rem;
+    gap: 15px;
+    text-align: left;
+    text-transform: uppercase;
+    font-family: "Exo 2", sans-serif;
+    border: 1px solid var(--border);
+    border-top: none;
+}
+.nav-links.active {
+    display: flex;
+}
+
+.navigation__list a {
+    color: var(--text);
+    padding: 0.25rem 0;
+    border-bottom: 2px solid transparent;
+}
+
+.navigation__list a[href="index.html"] {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+.navigation__list a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+@media (min-width: 768px) {
+    .navigation {
+        justify-content: center;
+    }
+
+    .menu-toggle {
+        display: none;
+    }
+
+    .navigation__list {
+        display: flex;
+        flex-direction: row;
+        position: static;
+        width: auto;
+        padding: 0;
+        gap: 1.25rem;
+        background: transparent;
+        border: none;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .navigation__list a {
+        padding: 0.25rem 0;
+    }
+}
+
+
+/* Main */
+.introinfo {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 2.75rem 1.25rem 4rem;
+}
+
+/* Global typographic hierarchy */
+h1, .h1 {
+    font-family: "Racing Sans One", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+}
+
+h2, .h2 {
+    font-family: "Exo 2", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.6rem, 3.3vw, 2.1rem);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+h3, .h3 {
+    font-family: "Exo 2", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-weight: 600;
+    font-size: 1.2rem;
+    letter-spacing: 0.03em;
+}
+
+.why__title {
+    margin: 0 0 0.35rem;
+    font-family: "Exo 2", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-align: center;
+}
+
+
+.features {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-bottom: 3.5rem;
+}
+
+@media (min-width: 768px) {
+    .features {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem 2.25rem;
+        align-items: start;
+    }
+}
+
+.feature1 {
+    padding: 1.5rem 1.35rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    border-top: 3px solid #FF0000;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+.feature2 {
+    padding: 1.5rem 1.35rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    border-top: 3px solid #0736F8;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+.feature3 {
+    padding: 1.5rem 1.35rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    border-top: 3px solid #FFFF00;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+.feature__title {
+    margin: 0 0 0.85rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.25;
+}
+
+.feature__text {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    line-height: 1.7;
+    font-family: "Exo 2", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Category tiles */
+.categories__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+@media (min-width: 800px) {
+    .categories__grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.25rem;
+    }
+}
+
+.category-card {
+    margin: 0;
+}
+
+.category-card__link {
+    display: block;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.category-card__link:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.category-card__image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    filter: saturate(1.05);
+}
+
+.category-card__label {
+    display: block;
+    padding: 0.85rem 0.75rem;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg) 100%);
+    border-top: 1px solid var(--border);
+    font-family: "Exo 2", sans-serif;
+}
+
+.category-card__link:hover .category-card__label {
+    color: var(--accent);
+}

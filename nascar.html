@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Project — NASCAR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Racing+Sans+One&family=Road+Rage&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+    <link href="css/reset.css" media="screen" rel="stylesheet">
+    <link href="css/styles.css" media="screen" rel="stylesheet">
+</head>
+<body class="page--nascar">
+    <header class="page-hero page-hero--nascar">
+        <div class="page-hero__inner">
+            <div class="page-hero__content">
+                <h1 class="page-hero__title">NASCAR</h1>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navigation">
+        <ul class="navigation__list nav-links" id="nav-links">
+            <li><a href="index.html">Intro</a></li>
+            <li><a href="Formula.html">Formula 1</a></li>
+            <li><a href="nascar.html">NASCAR</a></li>
+            <li><a href="rally.html">Rally</a></li>
+            <li><a href="sports.html">Sports Cars</a></li>
+            <li><a href="aboutme.html">About Me</a></li>
+        </ul>
+
+        <button class="menu-toggle" id="menu-toggle">
+            &#9776;
+        </button>
+    </nav>
+
+    <main class="page-main page-main--nascar">
+        <section class="f1-layout" aria-labelledby="nascar-overview">
+            <article class="content-card content-card--left">
+                <figure class="content-card__media">
+                    <img src="images/nascarinside.jpg" alt="NASCAR in-car view">
+                </figure>
+                <div class="content-card__body">
+                    <h2 id="nascar-overview" class="content-card__title">nascar</h2>
+                    <p class="content-card__text">You might be scratching your head, wondering what stock car racing is. You’ve probably heard of it as NASCAR and it’s been America’s most popular racing series since it became a thing in 1948.NASCAR’s oval layout may not be that exciting compared to road racing courses, but there’s plenty of action. The races can last up to 500 miles, the cars can hit speeds of 200 mph, and the race cars are inches apart from one another. This is a recipe for disaster, which is why NASCAR has quite a few spectacular crashes.</p>
+                </div>
+            </article>
+
+            <article class="content-card content-card--right">
+                <figure class="content-card__media content-card__media--combined">
+                    <img src="images/richardp.jpg" alt="Richard Petty">
+                    <img src="images/chase.jpg" alt="Chase Elliott">
+                </figure>
+                <div class="content-card__body">
+                    <h2 class="content-card__title">Icons and new stars</h2>
+                    <p class="content-card__text">From the legacy of Richard Petty to modern champions like Chase Elliott, NASCAR’s history is built on drivers who master control, courage, and consistency at full throttle.</p>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuToggle = document.getElementById('menu-toggle');
+      const navLinks = document.getElementById('nav-links');
+
+      if (!menuToggle || !navLinks) return;
+
+      menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+      });
+    });
+    </script>
+</body>
+</html>

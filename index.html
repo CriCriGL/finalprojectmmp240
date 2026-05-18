@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Project — Racing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Exo+2:ital,wght@0,100..900;1,
+100..900&family=Racing+Sans+One&family=Road+Rage&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600
+;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+    <link href="css/reset.css" media="screen" rel="stylesheet">
+    <link href="css/styles.css" media="screen" rel="stylesheet">
+</head>
+<body>
+    <header class="introheader">
+        <div class="header__inner">
+            <h1 class="header__title">Feel the Speed</h1>
+            <p class="header__text">Every corner. Every overtake. Every heart-stopping moment where everything changes in a split second.</p>
+            <figure class="header__figure">
+                <img src="images/formulaintro.jpg" alt="Two Formula 1 cars racing">
+            </figure>
+        </div>
+    </header>
+<div id="container">
+    <nav class="navigation">
+        <ul class="navigation__list nav-links" id="nav-links">
+            <li><a href="index.html">Intro</a></li>
+            <li><a href="Formula.html">Formula 1</a></li>
+            <li><a href="nascar.html">NASCAR</a></li>
+            <li><a href="rally.html">Rally</a></li>
+            <li><a href="sports.html">Sports Cars</a></li>
+            <li><a href="aboutme.html">About Me</a></li>
+        </ul>
+
+        <button class="menu-toggle" id="menu-toggle">
+        &#9776; <!-- Hamburger Icon -->
+    </button> 
+
+    </nav>
+
+    <main class="introinfo">
+        <section class="why">
+            <h2 id="why-heading" class="why__title">Why We Race</h2>
+
+
+            <div class="features">
+                <article class="feature1">
+                    <h3 class="feature__title">Your Driver, Your Victory</h3>
+                    <p class="feature__text">Cheer for your favorite athlete. Feel every move they make. Share their triumph when they cross the finish line first.</p>
+                </article>
+                <article class="feature2">
+                    <h3 class="feature__title">Pure Adrenaline</h3>
+                    <p class="feature__text">The roar of engines. The blur of speed. The rush that comes from watching machines push the absolute limits of physics.</p>
+                </article>
+                <article class="feature3">
+                    <h3 class="feature__title">Unpredictable Drama</h3>
+                    <p class="feature__text">Anything can happen. A sudden crash. A brilliant overtake. One split-second decision that changes everything.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="categories" >
+            <h2 id="categories-heading" > Learn more about each type </h2>
+            <ul class="categories__grid">
+                <li class="category-card">
+                    <a class="category-card__link" href="Formula.html">
+                        <img src="images/formulapress.jpg" alt="" class="category-card__image">
+                        <span class="category-card__label">Formula 1</span>
+                    </a>
+                </li>
+                <li class="category-card">
+                    <a class="category-card__link" href="nascar.html">
+                        <img src="images/nascarpress.jpg" alt="" class="category-card__image">
+                        <span class="category-card__label">NASCAR</span>
+                    </a>
+                </li>
+                <li class="category-card">
+                    <a class="category-card__link" href="rally.html">
+                        <img src="images/rallypress.jpg" alt="" class="category-card__image">
+                        <span class="category-card__label">Rally</span>
+                    </a>
+                </li>
+                <li class="category-card">
+                    <a class="category-card__link" href="sports.html">
+                        <img src="images/sportpress.jpg" alt="" class="category-card__image">
+                        <span class="category-card__label">Sports Cars</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+    </main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const menuToggle = document.getElementById('menu-toggle');
+  const navLinks = document.getElementById('nav-links');
+
+  if (!menuToggle || !navLinks) return;
+
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+  });
+});
+</script>
+   
+</body>
+</html>

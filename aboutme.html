@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Project — About Me</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Racing+Sans+One&family=Road+Rage&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+    <link href="css/reset.css" media="screen" rel="stylesheet">
+    <link href="css/styles.css" media="screen" rel="stylesheet">
+</head>
+<body class="page--aboutme">
+    <header class="page-hero page-hero--aboutme">
+        <div class="page-hero__inner page-hero__inner--about">
+            <div class="page-hero__content">
+                <h1 class="page-hero__title">About Me</h1>
+            </div>
+          
+            </figure>
+        </div>
+    </header>
+
+    <nav class="navigation">
+        <ul class="navigation__list nav-links" id="nav-links">
+            <li><a href="index.html">Intro</a></li>
+            <li><a href="Formula.html">Formula 1</a></li>
+            <li><a href="nascar.html">NASCAR</a></li>
+            <li><a href="rally.html">Rally</a></li>
+            <li><a href="sports.html">Sports Cars</a></li>
+            <li><a href="aboutme.html">About Me</a></li>
+        </ul>
+
+        <button class="menu-toggle" id="menu-toggle">
+            &#9776;
+        </button>
+    </nav>
+
+    <main class="page-main page-main--aboutme">
+        <div class="about-layout">
+            <figure class="about-profile">
+                <img class="about-profile__image" src="images/chris.jpg" alt="Profile photo">
+            </figure>
+
+            <div class="about-info about-info--contact">
+                <h2 class="about-info__title">Contact</h2>
+                <ul class="about-info__list">
+                    <li><span class="about-info__label">Cell</span> 929-490-4234</li>
+                    <li><span class="about-info__label">Email</span> <a href="mailto:garc.christi@gmail.com">garc.christi@gmail.com</a></li>
+                    <li><span class="about-info__label">Location</span> New York, Queens flushing</li>
+                </ul>
+            </div>
+
+            <article class="about-panel about-panel--about" aria-labelledby="about-heading">
+                <h2 id="about-heading" class="about-panel__title">About Me</h2>
+                <p class="about-panel__text">i went to High School of Art &amp; Design and learn autocad and architecture skills and earn some certificates in autocad and got hands on exprience after that i went to Borough of Manhattan Community College because i was unsure what i wanted to do so i study bussiness becuase i knew it will come in handy in the future</p>
+            </article>
+
+            <div class="about-info about-info--details">
+                <section class="about-info__section">
+                    <h2 class="about-info__title">Education</h2>
+                    <p class="about-info__text">High School of Art &amp; Design and Borough of Manhattan Community College</p>
+                </section>
+
+                <section class="about-info__section">
+                    <h2 class="about-info__title">Key Skills</h2>
+                    <ul class="about-info__list about-info__list--bullets">
+                        <li>AutoCad</li>
+                        <li>marketing skills</li>
+                        <li>web design</li>
+                    </ul>
+                </section>
+            </div>
+
+            <article class="about-panel about-panel--experience" aria-labelledby="experience-heading">
+                <h2 id="experience-heading" class="about-panel__title">Experience</h2>
+                <ul class="about-panel__list">
+                    <li><strong>museum internship:</strong> watch over stuff and guide vistors</li>
+                    <li><strong>library internship:</strong> organized books and put labels of books</li>
+                    <li><strong>cashier:</strong> talked to customers and make sure they get what they order</li>
+                </ul>
+            </article>
+        </div>
+    </main>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuToggle = document.getElementById('menu-toggle');
+      const navLinks = document.getElementById('nav-links');
+
+      if (!menuToggle || !navLinks) return;
+
+      menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+      });
+    });
+    </script>
+</body>
+</html>

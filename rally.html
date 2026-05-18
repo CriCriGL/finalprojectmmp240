@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Project — Rally</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Racing+Sans+One&family=Road+Rage&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+    <link href="css/reset.css" media="screen" rel="stylesheet">
+    <link href="css/styles.css" media="screen" rel="stylesheet">
+</head>
+<body class="page--rally">
+    <header class="page-hero page-hero--rally">
+        <div class="page-hero__inner">
+            <div class="page-hero__content">
+                <h1 class="page-hero__title">Rally</h1>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navigation">
+        <ul class="navigation__list nav-links" id="nav-links">
+            <li><a href="index.html">Intro</a></li>
+            <li><a href="Formula.html">Formula 1</a></li>
+            <li><a href="nascar.html">NASCAR</a></li>
+            <li><a href="rally.html">Rally</a></li>
+            <li><a href="sports.html">Sports Cars</a></li>
+            <li><a href="aboutme.html">About Me</a></li>
+        </ul>
+
+        <button class="menu-toggle" id="menu-toggle">
+            &#9776;
+        </button>
+    </nav>
+
+    <main class="page-main page-main--rally">
+        <section class="f1-layout" aria-labelledby="rally-overview">
+            <article class="content-card content-card--left">
+                <figure class="content-card__media">
+                    <img src="images/groupb.jpg" alt="Group B rally car">
+                </figure>
+                <div class="content-card__body">
+                    <h2 id="rally-overview" class="content-card__title">Rally</h2>
+                    <p class="content-card__text">Rally racing takes place mostly on rough terrain like dirt, mud, sand, and snow, making races exciting in all weather conditions. Unlike other racing series, rally teams compete on timed stages while a co-driver gives directions called “pace notes” to help the driver navigate the course.</p>
+                </div>
+            </article>
+
+            <article class="content-card content-card--right">
+                <figure class="content-card__media content-card__media--combined">
+                    <img src="images/tommi.jpg" alt="Tommi Mäkinen">
+                    <img src="images/sebastian.jpg" alt="Sébastien Loeb">
+                </figure>
+                <div class="content-card__body">
+                    <h2 class="content-card__title">Champions of the stages</h2>
+                    <p class="content-card__text">From Tommi Mäkinen’s four straight titles to Sébastien Loeb’s record-breaking dominance, rally rewards consistency, bravery, and teamwork on every surface.</p>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuToggle = document.getElementById('menu-toggle');
+      const navLinks = document.getElementById('nav-links');
+
+      if (!menuToggle || !navLinks) return;
+
+      menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+      });
+    });
+    </script>
+</body>
+</html>

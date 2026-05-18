@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Project — Formula 1</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Racing+Sans+One&family=Road+Rage&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+    <link href="css/reset.css" media="screen" rel="stylesheet">
+    <link href="css/styles.css" media="screen" rel="stylesheet">
+</head>
+<body class="page--formula">
+    <header class="page-hero page-hero--formula">
+        <div class="page-hero__inner">
+            <figure class="page-hero__media" aria-hidden="true">
+
+            </figure>
+            <div class="page-hero__content">
+                <h1 class="page-hero__title">Formula 1</h1>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navigation">
+        <ul class="navigation__list nav-links" id="nav-links">
+            <li><a href="index.html">Intro</a></li>
+            <li><a href="Formula.html">Formula 1</a></li>
+            <li><a href="nascar.html">NASCAR</a></li>
+            <li><a href="rally.html">Rally</a></li>
+            <li><a href="sports.html">Sports Cars</a></li>
+            <li><a href="aboutme.html">About Me</a></li>
+        </ul>
+
+        <button class="menu-toggle" id="menu-toggle">
+            &#9776;
+        </button>
+    </nav>
+
+    <main class="page-main page-main--formula">
+        <section class="f1-layout" aria-labelledby="f1-overview">
+            <article class="content-card content-card--left">
+                <figure class="content-card__media">
+                    <img src="images/aboutf1.jpg"  alt="Formula 1 car">
+                </figure>
+                <div class="content-card__body">
+                    <h2 id="f1-overview" class="content-card__title">What is Formula One </h2>
+                    <p class="content-card__text">Formula 1 (F1) is the highest class of international, single-seater auto racing, often called the "pinnacle of motorsport". It features 10 teams and 20 drivers pushing technologically advanced cars to speeds exceeding 230 mph in races called Grands Prix, held globally on city streets and specialized circuits.</p>
+                </div>
+            </article>
+
+            <article class="content-card content-card--right">
+                <figure class="content-card__media content-card__media--combined">
+                    <img src="images/senna.jpg" alt="Ayrton Senna">
+                    <img src="images/lewisham.webp" alt="Lewis Hamilton">
+                </figure>
+                <div class="content-card__body">
+                    <h2 class="content-card__title">Legends of the sport</h2>
+                    <p class="content-card__text">From Ayrton Senna’s fearless talent to Lewis Hamilton’s record-breaking era, F1 is defined by drivers who combine bravery, control, and relentless focus at the limit. the driver and the car works together to win the race while watching you can get a favorite driver or maybe a favorite brand to cheer for victory.</p>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuToggle = document.getElementById('menu-toggle');
+      const navLinks = document.getElementById('nav-links');
+
+      if (!menuToggle || !navLinks) return;
+
+      menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+      });
+    });
+    </script>
+</body>
+</html>
